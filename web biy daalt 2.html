@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Миний Мэдээний Сайт</title>
+    <link rel="icon" href="assets/images/favicon.ico" type="image/x-icon">
+    
+    <style>
+        /* 1. CSS загвар */
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f9;
+            color: #333;
+        }
+
+        /* 3. Веб сайтын бэлэн загвар (template) ашиглахгүй байх - Энгийн, цэвэр загвар */
+        header {
+            background: #007bff;
+            color: white;
+            padding: 10px 0;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-container {
+            padding: 0 20px;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2em;
+        }
+
+        header p {
+            margin: 5px 0 0;
+            font-size: 0.9em;
+        }
+
+        /* 6. Menu оруулах (CSS ашиглан цэс оруулах) */
+        nav {
+            background: #0056b3;
+        }
+
+        nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        nav ul li a {
+            display: block;
+            color: white;
+            text-align: center;
+            padding: 14px 16px;
+            text-decoration: none;
+            transition: background-color 0.3s;
+        }
+
+        nav ul li a:hover,
+        nav ul li a.active {
+            background-color: #003f7f;
+        }
+
+        main {
+            padding: 20px;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        /* 8. Хөдөлгөөнт зураг (Баннер) */
+        .banner {
+            margin-bottom: 20px;
+            text-align: center;
+            overflow: hidden; /* GIF харагдацыг цэвэрлэх */
+            height: 300px;
+        }
+
+        .banner-image {
+            width: 100%;
+            max-height: 250px;
+            object-fit: cover;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .section-title {
+            border-bottom: 2px solid #007bff;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            color: #007bff;
+            margin-top: 30px;
+        }
+        
+        /* Нүүр хуудасны мэдээний загвар */
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .news-item {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            transition: transform 0.2s;
+        }
+
+        .news-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .news-item img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 6px;
+            margin-bottom: 10px;
+        }
+
+        /* 13. Дэлгэрэнгүй унших холбоос */
+        .read-more {
+            display: inline-block;
+            margin-top: 10px;
+            color: #007bff;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .read-more:hover {
+            text-decoration: underline;
+        }
+
+        /* 7. Нэвтрэх форм */
+        .login-form-container, .news-content, .category-content {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            margin-top: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+
+        .login-button {
+            width: 100%;
+            padding: 10px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: background-color 0.3s;
+        }
+
+        .login-button:hover {
+            background-color: #218838;
+        }
+
+        /* 13, 14. Дэлгэрэнгүй хуудас дахь медиа */
+        .detail-image {
+            width: 100%;
+            height: auto;
+            max-height: 400px;
+            object-fit: cover;
+            margin: 15px 0;
+            border-radius: 8px;
+        }
+
+        .media-element {
+            display: block;
+            width: 100%;
+            max-width: 600px;
+            margin: 20px auto;
+        }
+
+        .gallery {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .gallery img {
+            width: calc(50% - 5px);
+            height: 400px;
+            object-fit: cover;
+            border-radius: 4px;
+        }
+        
+        .meta-info {
+            color: #666;
+            font-style: italic;
+            margin-bottom: 20px;
+        }
+
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 15px 20px;
+            margin-top: 30px;
+            font-size: 0.9em;
+        }
+
+        /* 11. Сошиал холбоос */
+        .social-links a {
+            color: #28a745;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 5px;
+            display: inline-block;
+        }
+
+        @media (max-width: 768px) {
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .news-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery img {
+                width: 100%;
+            }
+        }
+
+        /* Тайлбар: Доорх CSS-ийн тусламжтайгаар аль нэг хэсгийг идэвхтэй болгож, бусдыг нь нууна. */
+        .page-content { display: none; }
+        .page-content.active { display: block; }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-container">
+            <h1>Миний Мэдээний Сайт</h1>
+            <p id="current-date"></p>
+        </div>
+        
+        <nav>
+            <ul>
+                <li><a href="#" data-page="home" class="active">Нүүр</a></li>
+                <li><a href="#" data-page="category1">Улс төр</a></li>
+                <li><a href="#" data-page="category2">Эдийн засаг</a></li>
+                <li><a href="#" data-page="category3">Спорт</a></li>
+                <li><a href="#" data-page="category4">Соёл</a></li>
+                <li><a href="#" data-page="category5">Технологи</a></li>
+                <li><a href="#" data-page="category6">Дэлхий</a></li>
+                <li><a href="#" data-page="category7">Боловсрол</a></li>
+                <li><a href="#" data-page="category8">Эрүүл мэнд</a></li>
+                <li><a href="#" data-page="category9">Амьдрал</a></li>
+                <li><a href="#" data-page="category10">Онцлох</a></li>
+                <li><a href="#" data-page="login">Нэвтрэх</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        
+        <section id="home" class="page-content active">
+            <section class="banner">
+                <img src="mini_magick20251215-25655-yk5ltx.gif" alt="Мэдээний Хөдөлгөөнт Баннер" class="banner-image">
+            </section>
+
+            <section class="latest-news">
+                <h2 class="section-title">Сүүлийн үеийн мэдээ</h2>
+                <div class="news-grid">
+                    <article class="news-item">
+                        <img src="t2.webp" alt="Мэдээ 1 зураг">
+                        <h3>Кристиано Рональдогийн дахин нэгэн домогт гоол </h3>
+                        <p>Cristiano Ronaldo сүүлийн унаж татсан (bicycle‑kick / overhead kick) гоол нь 2025 оны 23 нэгдүгээр сарын 11‑р сарын 23‑нд...</p>
+                        <a href="#" data-page="detail1" class="read-more" onclick="showPage('detail1')">Дэлгэрэнгүй унших &raquo;</a>
+                    </article>
+
+                    <article class="news-item">
+                        <img src="t1.png" alt="Мэдээ 2 зураг">
+                        <h3>Дэлхийн Спорт: Олимпын Наадмын Шинэчлэл</h3>
+                        <p>Ирэх олимпын наадамд хэрэгжих гэж буй шинэ дүрмүүд, оролцогчдын бэлтгэл сургуулилт ямар шатандаа явна...</p>
+                        <a href="#" data-page="detail2" class="read-more" onclick="showPage('detail2')">Дэлгэрэнгүй унших &raquo;</a>
+                    </article>
+
+                    <article class="news-item">
+                        <img src="t3.jfif" alt="Мэдээ 3 зураг">
+                        <h3>Улс Төрийн Хямрал ба Гадаад Харилцаа</h3>
+                        <p>Хөрш орнуудын хоорондох харилцаанд гарч буй өөрчлөлтүүд, Монголын дипломат бодлогод нөлөөлөх нь...</p>
+                        <a href="#" data-page="detail3" class="read-more" onclick="showPage('detail3')">Дэлгэрэнгүй унших &raquo;</a>
+                    </article>
+                    
+                    </div>
+            </section>
+        </section>
+
+        <section id="login" class="page-content">
+            <div class="login-form-container">
+                <h2 class="section-title">Хэрэглэгч Нэвтрэх / Бүртгүүлэх</h2>
+                <form action="#" method="post" class="login-form">
+                    <div class="form-group">
+                        <label for="username">Хэрэглэгчийн нэр:</label>
+                        <input type="text" id="username" name="username" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Нууц үг:</label>
+                        <input type="password" id="password" name="password" required>
+                    </div>
+                    <button type="submit" class="login-button">Нэвтрэх</button>
+                </form>
+
+                <div class="register-link">
+                    <p>Бүртгэлгүй юу? <a href="#">Бүртгүүлэх</a></p>
+                </div>
+            </div>
+        </section>
+
+        <section id="category1" class="page-content">
+            <div class="category-content">
+                <h2 class="section-title">Улс Төрийн Мэдээ</h2>
+                <p>Улс төрийн ангиллын хуудсанд тавтай морил. Энд улс төр, Засгийн газрын мэдээллүүд байрлана.</p>
+                </div>
+        </section>
+        <section id="category2" class="page-content">
+            <div class="category-content">
+                <h2 class="section-title">Эдийн Засгийн Мэдээ</h2>
+                <p>Эдийн засаг, санхүү, бизнесийн ертөнцийн онцлох мэдээ, шинжилгээг эндээс уншина уу.</p>
+            </div>
+        </section>
+        <section id="category10" class="page-content">
+            <div class="category-content">
+                <h2 class="section-title">Онцлох Мэдээ</h2>
+                <p>Энэ ангилалд тухайн өдрийн хамгийн чухал, онцлох мэдээллүүд багтсан болно.</p>
+            </div>
+        </section>
+
+
+        <section id="detail1" class="page-content">
+            <article class="news-content">
+                <h2 class="section-title"> Криштуано Роналдо ба түүний дахин нэгэн домогт гоол </h2>
+                <p class="meta-info">Нийтэлсэн: 2025/12/14 | Ангилал: Шинэ мэдээ | Үзсэн: 1,560</p>
+
+                <p>Cristiano Ronaldo сүүлийн унаж татсан (bicycle‑kick / overhead kick) гоол нь 2025 оны 23 нэгдүгээр сарын 11‑р сарын 23‑нд Саудын Al‑Nassr багийн эсрэг Al‑Khaleej‑тэй тоглолтод гаргасан сэтгэл хөдлөм, акробатик шилбэний гоол байв.</p>
+                
+                <h4>Гоолын Видео (Видео):</h4>
+                <video controls class="media-element">
+                    <source src="cristiano-ronaldo-s-bicycle-kick-all-angles-1080-publer.io.mp4" type="video/mp4">
+                </video>
+                
+                <h4>Түүний ярилцага:</h4>
+                <audio controls class="media-element">
+                    <source src="ronaldo-praises-vinicius-for-deserving-ballon-d-or-prefers-honest-globe-soccer-awards-news9-720-publer.io.mp3" type="audio/mp3">
+                </audio>
+
+                <h4>Фото Галерей:</h4>
+                <div class="gallery">
+                    <img src="q1.png" alt="Галерей зураг 1">
+                    <img src="q2.png" alt="Галерей зураг 2">
+                </div>
+
+                <p>Ronaldo энэ гоолоороо наснаасаа үл хамааран гэрэлт хөлбөмбөгийн ур чадвар, физик бэлтгэлээ дахин харуулсан бөгөөд энэ нь олон фенүүдийн санаанд үлдэх агшин болж байна.</p>
+                
+                <a href="#" data-page="home" class="read-more" onclick="showPage('home')">&laquo; Буцах</a>
+            </article>
+        </section>
+        
+        <section id="detail2" class="page-content">
+             <article class="news-content">
+                <h2 class="section-title">Мэдээний Гарчиг: Дэлхийн Спорт, Олимпын Наадмын Шинэчлэл</h2>
+                <p>Дэлгэрэнгүй мэдээ 2-ын агуулга энд байна...</p>
+                <a href="#" data-page="home" class="read-more" onclick="showPage('home')">&laquo; Буцах</a>
+            </article>
+        </section>
+
+        <section id="detail3" class="page-content">
+             <article class="news-content">
+                <h2 class="section-title">Мэдээний Гарчиг: Улс Төрийн Хямрал ба Гадаад Харилцаа</h2>
+                <p>Дэлгэрэнгүй мэдээ 3-ын агуулга энд байна...</p>
+                <a href="#" data-page="home" class="read-more" onclick="showPage('home')">&laquo; Буцах</a>
+            </article>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Миний Мэдээний Сайт.</p>
+        <div class="social-links">
+            <a href="https://www.facebook.com/ТАНЫ_ХУУДАС" target="_blank">Facebook &raquo;</a>
+        </div>
+    </footer>
+
+    <script>
+        // 16. Өнөөдрийн он сар өдрийг гаргах функц
+        document.getElementById('current-date').textContent = new Date().toLocaleDateString('mn-MN', {
+            year: 'numeric',
+            month: 'long',
+            day: 'numeric',
+            weekday: 'long'
+        });
+
+        // Хуудас солих функц (Нэг файлд олон хуудас дуудахын оронд агуулгыг сольж үзүүлэх)
+        function showPage(pageId) {
+            // Бүх агуулгыг нууна
+            document.querySelectorAll('.page-content').forEach(section => {
+                section.classList.remove('active');
+            });
+            // Хүссэн агуулгыг үзүүлнэ
+            document.getElementById(pageId).classList.add('active');
+
+            // Цэсний идэвхтэй төлөвийг солих
+            document.querySelectorAll('nav ul li a').forEach(a => {
+                a.classList.remove('active');
+            });
+
+            // Тухайн хуудастай холбоотой цэсийг идэвхтэй болгох
+            const activeLink = document.querySelector(`a[data-page="${pageId}"]`);
+            if (activeLink) {
+                 activeLink.classList.add('active');
+            } else if (pageId.startsWith('detail')) {
+                // Дэлгэрэнгүй хуудас үед "Нүүр" цэсийг идэвхтэй хэвээр үлдээнэ
+                document.querySelector('a[data-page="home"]').classList.add('active');
+            }
+        }
+
+        // Цэсний товчлууруудад үйлдэл нэмэх
+        document.querySelectorAll('nav ul li a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const pageId = this.getAttribute('data-page');
+                showPage(pageId);
+            });
+        });
+        
+        // Нүүр хуудасны мэдээний "Дэлгэрэнгүй унших" холбоосуудад үйлдэл нэмэх
+        document.querySelectorAll('.read-more').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const pageId = this.getAttribute('data-page');
+                showPage(pageId);
+            });
+        });
+        
+    </script>
+</body>
+</html>
